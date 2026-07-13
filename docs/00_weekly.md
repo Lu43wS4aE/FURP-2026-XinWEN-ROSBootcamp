@@ -30,29 +30,29 @@
 
 <!-- =================  YOUR ENTRIES BELOW  ================= -->
 
-
 ### Week 1 — 2026-06-15
 
 **Attended this week's meeting:** Yes
 
 **Progress this week**
-- Completed the initial sorting of project background and research significance
-- Retrieved and read 22 core papers in the research field, and sorted out the development context of mainstream algorithms
-- Communicated with the supervisor to confirm the general research direction and phased research nodes
-- Built the project document management system and completed the division of the overall research schedule
+- Completed basic Ubuntu terminal operation exercises, mastered core commands including `pwd`, `ls`, `cd`, `mkdir` and `grep`, and formed the habit of using Tab for auto-completion and arrow keys for command history recall.
+- Finished native deployment and verification of the ROS2 Humble environment, ran system self-check via `ros2 doctor`, and confirmed the `ROS_DISTRO` environment variable and basic functions work properly.
+- Set up the standard ROS2 workspace `~/ros2_ws`, mastered the `colcon build` compilation workflow, and built the muscle memory of sourcing `install/setup.bash` after every build.
+- Ran the official talker/listener minimum demo, verified the node publish-subscribe communication mechanism, and directly observed the runtime status of ROS2 message flow.
 
 **Challenges & blockers**
-- Some top conference papers cannot be obtained directly through the school database, and full-text resource acquisition is inefficient
-- The research scope boundary is not clear enough, and there is a lack of specific quantitative indicators for expected results
+- Frequently encountered "ros2: command not found" errors in new terminals, as I initially did not understand the rule that the ROS2 environment must be sourced separately for each terminal.
+- Received locale-related warnings from `ros2 doctor`, and wasted extra time troubleshooting non-critical issues since I could not distinguish between warnings and errors at first.
+- Had vague understanding of the division of labor among the `src`, `build` and `install` directories in the workspace, and confused the roles of compilation and environment sourcing.
 
 **Next steps**
-- Apply for library inter-library document delivery permission to supplement missing literature resources
-- Sort out the first draft of the literature review, and further narrow the research focus with the supervisor
-- Start building the local deep learning experimental environment
+- Systematically learn core concepts of the ROS2 computation graph, and master the functional differences and applicable scenarios of nodes, topics, services and actions.
+- Learn to visualize system computation graphs with `rqt_graph`, and run the ground robot simulation demo.
+- Write the first custom ROS2 node to implement basic message publishing and subscription functions.
 
-**Hours spent (optional):** 8.5h
+**Hours spent:** 4h
 
-**Links (optional):** Project launch document, literature note library
+**Links:** ROS2 Research Bootcamp Handout Chapter 1, Official ROS2 Humble Installation Documentation
 
 ---
 
@@ -61,23 +61,24 @@
 **Attended this week's meeting:** Yes
 
 **Progress this week**
-- Finished the first draft of the literature review, summarized the advantages and limitations of 3 classic baseline models
-- Completed the configuration of the local Python experimental environment, and set up the basic code framework of the project
-- Screened 5 public datasets in the field, and sorted out the data scale and annotation standards of each dataset
-- Submitted the application for the internal dataset of the research group
+- Established the core "everything is a graph" worldview of ROS2, clarified the positioning of five core components (node, topic, service, action, parameter), and mastered the scenario-based selection method for the three communication mechanisms.
+- Proficiently used command-line debugging tools such as `ros2 node list` and `ros2 topic list`, and can fully inspect the node and topic topology of the system computation graph via `rqt_graph`.
+- Ran the ground robot bringup simulation demo, viewed the robot model and LiDAR point cloud in RViz2; controlled the robot movement via `teleop_twist_keyboard` and verified the real-time changes of `/odom` odometry data simultaneously.
+- Created the custom Python package `week1_echo`, implemented the minimum publisher and subscriber nodes, and verified that the nodes can join the computation graph normally and complete message forwarding.
 
 **Challenges & blockers**
-- Public datasets that meet the small-sample scenario are scarce, and the annotation quality of partial data is uneven
-- There are version compatibility problems between different dependency packages in environment configuration, which takes extra time to debug
+- Had vague understanding of QoS (Quality of Service) policies at the initial stage, and did not understand the selection logic of best effort for sensor data and reliable for control commands.
+- Custom packages could not be recognized by the system after compilation, which was finally resolved after confirming that the install directory of the workspace was not sourced.
+- Subscription failed due to topic name mismatch during node debugging, and later mastered the troubleshooting method of checking topic names and message types with `ros2 topic info`.
 
 **Next steps**
-- Follow up the internal dataset application, and write general data preprocessing scripts at the same time
-- Start the reproduction of the U-Net baseline model, and sort out standard experimental evaluation indicators
-- Supplement the latest research progress of related directions in the literature review
+- Learn the TF2 transform system, and understand the division of labor and publishing logic of the three-layer coordinate system: `map`, `odom` and `base_link`.
+- Master the structure and function of URDF, and learn how to integrate and verify sensor frames.
+- Write a sensor data processing node to implement filtering and forwarding of LiDAR data.
 
-**Hours spent (optional):** 10h
+**Hours spent:** 8h
 
-**Links (optional):** Literature review draft, environment configuration document
+**Links:** ROS2 Research Bootcamp Handout Chapter 2, ground_robot simulation sample code, source code of week1_echo practice package
 
 ---
 
@@ -86,23 +87,25 @@
 **Attended this week's meeting:** Yes
 
 **Progress this week**
-- Obtained the annotated internal dataset of the research group, and completed data cleaning, format conversion and preprocessing
-- Successfully reproduced the U-Net baseline model, completed the first round of training, and obtained basic evaluation indicators including Dice and IoU
-- Completed parameter tuning of the baseline model, and optimized training efficiency by adjusting learning rate and batch size
-- Sorted out experimental record specifications, and standardized the storage and archiving methods of experimental results
+- Understood the design value of the TF2 transform system, mastered the standard TF tree structure of `map -> odom -> base_link -> sensor_frame`, and clarified the publisher and feature differences of each transform segment.
+- Proficiently used `tf2_tools view_frames` to export and analyze TF trees, distinguished the functions of dynamic `/tf` and static `/tf_static` transforms, and can monitor static installation relationships via command line.
+- Mastered the core functions of URDF/xacro, understood the meaning of key fields (link, joint, parent/child, origin), and clarified the pipeline where `robot_state_publisher` converts URDF into TF transforms.
+- Ran the LiDAR data filtering node, implemented topic forwarding and data processing from `/scan` to `/scan_filtered`, and verified that the processed data can be visualized normally in RViz2.
+- Completed supporting exercises of sensor frame addition and point cloud processing, and mastered the development specification that processed data must retain `header.frame_id` and timestamp.
 
 **Challenges & blockers**
-- The generalization performance of the baseline model in small-sample scenarios is poor, and the segmentation accuracy of edge regions is significantly lower than expected
-- The training data volume is small, and the model is prone to overfitting during the training process
+- Confused the responsibilities of `map->odom` and `odom->base_link` at the initial stage, and could not distinguish the application scenarios of global correction and local continuous estimation.
+- Frequently encountered "frame does not exist" errors during debugging, which were finally located to reversed parent-child joint relationships in URDF and incorrect model loading by `robot_state_publisher`.
+- The filtered point cloud could not be displayed in RViz2, and the investigation found that the `frame_id` of the original data was not inherited when publishing the message.
 
 **Next steps**
-- Investigate data augmentation strategies suitable for the research scenario, and design a targeted augmentation scheme for small samples
-- Try to introduce an attention mechanism module to optimize the encoder part of the baseline model
-- Carry out controlled experiments to verify the effect of different optimization strategies
+- Systematically learn the overall architecture of the Nav2 navigation stack, and sort out the computation graph of the full localization, mapping, planning and control pipeline.
+- Understand the working logic of SLAM mapping and AMCL localization, and clarify the functional differences of different map types.
+- Master the difference between global path planning and local trajectory control, and understand the role of behavior trees in navigation tasks.
 
-**Hours spent (optional):** 12h
+**Hours spent:** 10h
 
-**Links (optional):** Baseline model code repository, first-round experiment result record
+**Links:** ROS2 Research Bootcamp Handout Chapter 3, sample code of scan_filter_node, exported TF tree verification files
 
 ---
 
@@ -111,22 +114,23 @@
 **Attended this week's meeting:** Yes
 
 **Progress this week**
-- Completed the development and testing of the scenario-specific data augmentation module, which enriched the diversity of training samples
-- Added the attention mechanism module to the baseline model, and the optimized model's IoU index increased by 4.2% compared with the baseline
-- Completed 3 groups of controlled experiments, sorted out and visualized the comparative results of each group
-- Started to sort out phased research results and prepared the outline of the mid-term report
+- Sorted out the complete computation graph of the localization system, clarified the division of labor between local odometry (`odom->base_link`) and global localization (`map->odom`), and mastered the engineering rule that each TF edge can only have one authoritative publisher.
+- Understood the core logic of SLAM mapping, distinguished the functional differences between static occupancy grid maps, global costmaps and local costmaps, and mastered the switching process between mapping mode and localization mode.
+- Clarified the core differences between global Path and local Trajectory, and understood the two-level planning architecture where the global planner generates geometric paths and the local controller outputs `/cmd_vel` commands.
+- Learned the positioning and minimum execution logic of Nav2 behavior trees, understood their roles in task orchestration, failure recovery and replanning, and distinguished the responsibility boundaries between behavior trees and planning/control algorithms.
+- Established a full-pipeline computation graph understanding of Nav2, and sorted out the input/output and data flow relationships of the five modules: localization, mapping, planning, control and behavior tree.
+- Learned the general implementation template for ROS2 research topics, and studied the core difficulties and minimum deliverable standards of 6 typical research directions.
 
 **Challenges & blockers**
-- The variable control of ablation experiments is not precise enough, and the result fluctuation of repeated experiments is large
-- The optimization effect of the model on small target regions is still limited, and there is a gap with the expected goal
+- Easily confused the concepts of static maps, global costmaps and local costmaps at the initial stage, and could not quickly locate the source of navigation anomalies.
+- Had insufficient understanding of behavior tree node states (SUCCESS/FAILURE/RUNNING) and replanning trigger mechanisms.
+- With the increased number of nodes in the computation graph after multi-module combination, it was difficult to sort out the core data flow and TF ownership at the beginning.
 
 **Next steps**
-- Fix the random seed of all experiments, complete multi-round repeated experiments, and eliminate result interference caused by random factors
-- Optimize the loss function, try to introduce weights for small target regions to improve segmentation performance
-- Improve the content of the mid-term report and prepare for the mid-term project defense
+- Run through the full SLAM mapping workflow, save the built map and start AMCL localization based on the static map.
+- Verify the Nav2 point-to-point navigation function, and map the actual running nodes and topic pipelines with `rqt_graph`.
+- Select a preliminary research direction, draw the corresponding custom computation graph, and complete the node prototype design.
 
-**Hours spent (optional):** 11.5h
+**Hours spent:** 10h
 
-**Links (optional):** Optimized model commit record, phased experiment report
-
-
+**Links:** ROS2 Research Bootcamp Session 2 Handout, Official Nav2 Concept Documentation, Research Topic Direction Reference
